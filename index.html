@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>체스 레인저 | 킹만 남겨요</title>
+  <meta name="description" content="기물마다 최대 두 번 움직여 킹만 남기는 체스 논리 퍼즐이에요.">
+  <meta name="theme-color" content="#20242b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="체스 레인저 | 킹만 남겨요">
+  <meta property="og:description" content="기물마다 최대 두 번 움직여 킹만 남기는 체스 논리 퍼즐이에요.">
+  <meta property="og:url" content="https://chess-ranger-edu.baze.cloud/">
+  <meta property="og:image" content="https://chess-ranger-edu.baze.cloud/og.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="400">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">퍼즐로 건너뛰기</a>
+  <header class="masthead"><div class="shell header-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">♞</span>체스 레인저</a>
+    <span class="header-note">체스 논리 퍼즐</span>
+  </div></header>
+  <main class="shell" id="main" tabindex="-1">
+    <div class="intro"><h1>킹만 남겨요</h1><p>기물마다 최대 두 번 움직일 수 있어요. 킹을 남기고 다른 기물을 모두 잡아 보세요.</p></div>
+    <div class="layout">
+      <aside class="sidebar" aria-label="퍼즐 설정">
+        <section class="panel level-panel"><h2>퍼즐 선택</h2><p>시작할 기물 수를 골라요.</p><div id="levels" class="levels" role="group" aria-label="시작 기물 수"></div></section>
+        <details class="panel rules" open><summary>플레이 방법</summary><ol><li>기물을 선택하고, 체스 이동 규칙에 따라 다른 기물을 반드시 잡아요.</li><li>두 번 움직인 기물은 검게 바뀌어요. 더 움직일 수 없지만 다른 기물에 잡힐 수 있어요.</li><li>킹은 잡을 수 없어요. 킹만 남으면 성공이에요.</li></ol></details>
+      </aside>
+      <section class="panel game" aria-labelledby="puzzle-title">
+        <div class="game-header"><div><span id="puzzle-id" class="puzzle-id"></span><h2 id="puzzle-title"></h2></div><div class="game-info"><span id="remaining"></span><time id="timer" aria-label="경과 시간">00:00</time></div></div>
+        <div class="play-area">
+          <div class="toolbar" aria-label="퍼즐 도구">
+            <div class="tool-group" role="group" aria-label="입력 모드">
+              <button id="play-mode" type="button" class="tool mode" aria-label="기물 이동" title="기물 이동" aria-pressed="true"><span aria-hidden="true">♞</span></button>
+              <button id="mark-mode" type="button" class="tool mode" aria-label="칸 표시" title="칸 표시" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M5 19l4-.8L20 7l-3-3L6 15z"/></svg></button>
+              <div id="colors" class="colors" role="group" aria-label="표시 색상"></div>
+            </div>
+            <div class="tool-group history" role="group" aria-label="이동 기록">
+              <button id="undo" type="button" class="tool" aria-label="되돌리기" title="되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6-5 5 5 5m-5-5h10a5 5 0 0 1 0 10h-3"/></svg></button>
+              <button id="redo" type="button" class="tool" aria-label="다시 실행" title="다시 실행"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 5 5-5 5m5-5H10a5 5 0 0 0 0 10h3"/></svg></button>
+            </div>
+          </div>
+          <div class="board-frame"><div id="board" class="board" role="group" aria-label="체스판"></div></div>
+          <p id="status" class="status" role="status"></p>
+          <div class="actions"><button id="reset" type="button" class="button secondary">처음부터</button><button id="hint" type="button" class="button secondary">힌트</button><button id="next" type="button" class="button primary">다음 퍼즐 <span aria-hidden="true">→</span></button></div>
+        </div>
+      </section>
+    </div>
+    <footer>체스 레인저 <span>·</span> 한 수씩 차분하게</footer>
+  </main>
+  <script type="module" src="/src/game.js"></script>
+</body>
+</html>
